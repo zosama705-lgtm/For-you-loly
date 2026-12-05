@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You - كل الي بينا هنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #ffeef3 0%, #ffdde6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    .bg-heart {
+      position: fixed;
+      color: rgba(216, 122, 147, 0.25);
+      user-select: none;
+      pointer-events: none;
+      animation: floatUp 6s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      z-index: 2;
+      transition: all 0.5s ease;
+    }
+
+    .title-en {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 3.2rem;
+      color: #7d3c4d;
+      line-height: 1.1;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .subtitle-ar {
+      font-size: 1.25rem;
+      color: #b85d75;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      margin: 0 auto 30px;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #e58ea4, #d6768f);
+      border-radius: 14px;
+      box-shadow: 0 15px 35px rgba(184, 93, 117, 0.28);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover .envelope {
+      transform: translateY(-4px);
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #eb9bb0 0%, #dc7d96 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.08);
+      clip-path: polygon(0 0, 52% 55%, 0 100%);
+      z-index: 2;
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.05);
+      clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+      z-index: 2;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      background: radial-gradient(circle at 30% 30%, #f5a6ba, #c95b77);
+      border-radius: 50% 46% 52% 48%;
+      box-shadow: 
+        0 6px 14px rgba(125, 60, 77, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.5),
+        inset 0 -3px 6px rgba(125, 60, 77, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      transition: all 0.4s ease;
+    }
+
+    .wax-seal svg {
+      width: 30px;
+      height: 30px;
+      fill: none;
+      stroke: #7d3c4d;
+      stroke-width: 2.2;
+    }
+
+    .envelope-wrapper.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .love-btn {
+      width: 85%;
+      margin: 0 auto;
+      background: #ffffff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 14px 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(184, 93, 117, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      direction: ltr;
+    }
+
+    .love-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(184, 93, 117, 0.22);
+    }
+
+    .love-btn span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #7d3c4d;
+      margin: 0 auto;
+      padding-left: 28px;
+    }
+
+    .arrow-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #e593a8;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .love-btn:hover .arrow-circle {
+      transform: translateX(3px);
+    }
+
+    .letter-modal {
+      display: none;
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-radius: 22px;
+      padding: 22px 16px 28px;
+      box-shadow: 0 15px 40px rgba(184, 93, 117, 0.22);
+      border: 1px solid #ffd1dd;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      text-align: center;
+      margin: 15px auto;
+      overflow: hidden;
+    }
+
+    .letter-modal.active {
+      display: block;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.9) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .music-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff0f4;
+      border: 1px solid #f7c6d3;
+      border-radius: 40px;
+      padding: 8px 14px;
+      margin-bottom: 18px;
+    }
+
+    .music-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #7d3c4d;
+      font-weight: 600;
+    }
+
+    .music-toggle {
+      background: #e593a8;
+      color: #fff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .letter-modal h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #c96880;
+      font-size: 2.05rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+      direction: ltr;
+    }
+
+    .heart-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: #c93b4b;
+      font-size: 1.1rem;
+    }
+
+    .heart-divider::before,
+    .heart-divider::after {
+      content: "";
+      width: 45px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #f0b8c6, transparent);
+    }
+
+    .letter-modal p {
+      color: #5c333e;
+      font-size: 1rem;
+      line-height: 1.85;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* قسم بدايتنا والعدّاد الحي */
+    .our-start-box {
+      background: #fff6f8;
+      border: 1px solid #fad2dd;
+      border-radius: 18px;
+      padding: 18px 12px;
+      margin-bottom: 22px;
+    }
+
+    .mini-seal {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 8px;
+      background: radial-gradient(circle at 30% 30%, #f5a6ba, #c95b77);
+      border-radius: 50% 46% 52% 48%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(184, 93, 117, 0.25);
+    }
+
+    .mini-seal svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #7d3c4d;
+      stroke-width: 2.3;
+    }
+
+    .start-heading {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #d97a92;
+      margin-bottom: 14px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+      direction: ltr;
+    }
+
+    .timer-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 4px;
+      box-shadow: 0 4px 12px rgba(217, 122, 146, 0.12);
+      border: 1px solid #ffe4ec;
+    }
+
+    .timer-num {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #d97a92;
+      line-height: 1.2;
+    }
+
+    .timer-label {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.68rem;
+      color: #c58b9a;
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    .since-date {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #b86c80;
+      margin-bottom: 4px;
+      direction: ltr;
+    }
+
+    .since-quote {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #b85d75;
+    }
+
+    /* الخط الزمني للذكريات */
+    .timeline {
+      position: relative;
+      padding-right: 26px;
+      margin-bottom: 24px;
+      text-align: right;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      right: 11px;
+      width: 2px;
+      background: #f3c6d2;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-seal {
+      position: absolute;
+      right: -26px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      background: radial-gradient(circle at 30% 30%, #f5a6ba, #c95b77);
+      border-radius: 50% 46% 52% 48%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(184, 93, 117, 0.25);
+      z-index: 2;
+    }
+
+    .timeline-seal svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: #7d3c4d;
+      stroke-width: 2.5;
+    }
+
+    .timeline-card {
+      position: relative;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 14px rgba(184, 93, 117, 0.1);
+      border: 1px solid #ffe4ec;
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 7px solid #ffffff;
+    }
+
+    .timeline-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #8f485b;
+      margin-bottom: 3px;
+    }
+
+    .timeline-date {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: #c97b90;
+      direction: ltr;
+      text-align: right;
+    }
+
+    /* كارت الصورة الأولى الوحيدة بدون قص */
+    .featured-photo {
+      width: 100%;
+      background: #fff;
+      padding: 8px 8px 12px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(184, 93, 117, 0.14);
+      border: 1px solid #ffe0e8;
+      margin-bottom: 24px;
+    }
+
+    .featured-photo img {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+      background: #fff0f4;
+    }
+
+    .photo-caption {
+      font-size: 0.82rem;
+      color: #9e4b61;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    /* قسم: صورنا 😍 بنظام الرزمة المتراكبة بدون قص */
+    .stack-section {
+      background: #fff6f8;
+      border: 1px solid #fad2dd;
+      border-radius: 20px;
+      padding: 18px 14px 20px;
+      margin-bottom: 26px;
+    }
+
+    .stack-heading {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #c95b77;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .stack-stage {
+      position: relative;
+      width: 100%;
+      max-width: 270px;
+      height: 320px;
+      margin: 0 auto 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stack-card {
+      position: absolute;
+      inset: 0;
+      background: #fff0f4;
+      padding: 6px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(125, 60, 77, 0.18);
+      border: 1px solid #ffe0e8;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transform-origin: center bottom;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stack-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+      background: #fff0f4;
+      pointer-events: none;
+    }
+
+    .stack-hint {
+      font-size: 0.82rem;
+      color: #b86c80;
+      margin-top: 6px;
+    }
+
+    /* قسم الختام */
+    .ending-section {
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ending-seal {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      background: radial-gradient(circle at 30% 30%, #f5a6ba, #c95b77);
+      border-radius: 50% 46% 52% 48%;
+      box-shadow: 
+        0 5px 12px rgba(125, 60, 77, 0.3),
+        inset 0 2px 3px rgba(255, 255, 255, 0.5),
+        inset 0 -2px 5px rgba(125, 60, 77, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ending-seal svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: #7d3c4d;
+      stroke-width: 2.3;
+    }
+
+    .forever-love-text {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #c95b77;
+      margin-bottom: 18px;
+    }
+
+    .read-again-btn {
+      background: #ffffff;
+      border: 1px solid #fce0e7;
+      border-radius: 50px;
+      padding: 12px 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(184, 93, 117, 0.14);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      direction: ltr;
+    }
+
+    .read-again-btn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 24px rgba(184, 93, 117, 0.22);
+    }
+
+    .read-again-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: #a64d64;
+      fill: none;
+      stroke-width: 2;
+      transition: transform 0.4s ease;
+    }
+
+    .read-again-btn:hover svg {
+      transform: rotate(-180deg);
+    }
+
+    .read-again-btn span {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #a64d64;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container" id="mainScreen">
+    <h1 class="title-en">for you</h1>
+    <p class="subtitle-ar">كل الي بينا هنا</p>
+
+    <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="pocket-left"></div>
+        <div class="pocket-right"></div>
+        <div class="wax-seal">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <button class="love-btn" onclick="openLetter()">
+      <span>love</span>
+      <div class="arrow-circle">→</div>
+    </button>
+  </div>
+
+  <div class="container letter-modal" id="letterModal">
+    
+    <div class="music-bar">
+      <div class="music-info">
+        <span>🎵</span>
+        <span id="songTitle">أغنيتنا المفضلة</span>
+      </div>
+      <button class="music-toggle" id="musicBtn" onclick="toggleMusic()">⏸</button>
+    </div>
+
+    <h2>my fav person</h2>
+    <div class="heart-divider">❤️</div>
+    
+    <p id="messageText">
+      حبيت أقولك إن وجودك في حياتي من أحلى الحاجات اللي حصلتلي يمكن الكلام مهما كان حلو مش هيوصف إنتِ بالنسبالي إيه بس أنا بجد مبسوط إنك في حياتي وبحب تفاصيلك وطريقتك وضحكتك وكل حاجة صغيرة بتميزك. أتمنى دايمًا أشوفك مبسوطة وأكون سبب في ضحكتك ولو بحاجة بسيطة ويا رب الأيام الجاية تجمعنا على حاجات حلوة أكتر وتفضلي دايمًا من أجمل الناس اللي عرفتها. ❤️
+    </p>
+
+    <!-- قسم بدايتنا والعدّاد الحي -->
+    <div class="our-start-box">
+      <div class="mini-seal">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="start-heading">بدايتنا</div>
+
+      <div class="timer-grid">
+        <div class="timer-card">
+          <div class="timer-num" id="daysCount">0</div>
+          <div class="timer-label">DAYS</div>
+        </div>
+        <div class="timer-card">
+          <div class="timer-num" id="hoursCount">0</div>
+          <div class="timer-label">HOURS</div>
+        </div>
+        <div class="timer-card">
+          <div class="timer-num" id="minsCount">0</div>
+          <div class="timer-label">MINS</div>
+        </div>
+        <div class="timer-card">
+          <div class="timer-num" id="secsCount">0</div>
+          <div class="timer-label">SECS</div>
+        </div>
+      </div>
+
+      <div class="since-date" id="sinceLabel">since 2 July 2023</div>
+      <div class="since-quote">وكل ثانيه بتعدي بنبسط اكتر اننا سوا</div>
+    </div>
+
+    <!-- الخط الزمني لتواريخ الذكريات -->
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-seal">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-title">يوم ما عرفتك</div>
+          <div class="timeline-date">– 2 July 2023</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-seal">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-title">اول مرة نتقابل</div>
+          <div class="timeline-date">– 26 August 2023</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- كارت الصورة الأولى الوحيدة -->
+    <div class="featured-photo">
+      <img src="photo1.jpg" alt="أول مرة اتقابلنا" onerror="this.src='https://placehold.co/480x320/ffd6e0/7d3c4d?text=Photo+1'">
+      <div class="photo-caption">أول مرة اتقابلنا ✨</div>
+    </div>
+
+    <!-- قسم: صورنا 😍 برزمة 10 صور متراكبة -->
+    <div class="stack-section">
+      <div class="stack-heading">صورنا 😍</div>
+
+      <div class="stack-stage" id="stackStage" onclick="nextStackPhoto()">
+        <div class="stack-card"><img src="photo2.jpg" alt="صورة 1" onerror="this.src='https://placehold.co/400x520/ffd6e0/7d3c4d?text=Photo+1'"></div>
+        <div class="stack-card"><img src="photo3.jpg" alt="صورة 2" onerror="this.src='https://placehold.co/400x520/f8c8d5/7d3c4d?text=Photo+2'"></div>
+        <div class="stack-card"><img src="photo4.jpg" alt="صورة 3" onerror="this.src='https://placehold.co/400x520/ffd6e0/7d3c4d?text=Photo+3'"></div>
+        <div class="stack-card"><img src="photo5.jpg" alt="صورة 4" onerror="this.src='https://placehold.co/400x520/f8c8d5/7d3c4d?text=Photo+4'"></div>
+        <div class="stack-card"><img src="photo6.jpg" alt="صورة 5" onerror="this.src='https://placehold.co/400x520/ffd6e0/7d3c4d?text=Photo+5'"></div>
+        <div class="stack-card"><img src="photo7.jpg" alt="صورة 6" onerror="this.src='https://placehold.co/400x520/f8c8d5/7d3c4d?text=Photo+6'"></div>
+        <div class="stack-card"><img src="photo8.jpg" alt="صورة 7" onerror="this.src='https://placehold.co/400x520/ffd6e0/7d3c4d?text=Photo+7'"></div>
+        <div class="stack-card"><img src="photo9.jpg" alt="صورة 8" onerror="this.src='https://placehold.co/400x520/f8c8d5/7d3c4d?text=Photo+8'"></div>
+        <div class="stack-card"><img src="photo10.jpg" alt="صورة 9" onerror="this.src='https://placehold.co/400x520/ffd6e0/7d3c4d?text=Photo+9'"></div>
+        <div class="stack-card"><img src="photo11.jpg" alt="صورة 10" onerror="this.src='https://placehold.co/400x520/f8c8d5/7d3c4d?text=Photo+10'"></div>
+      </div>
+
+      <div class="stack-hint">اضغط على الصورة للتقليب</div>
+    </div>
+
+    <!-- الختام: الختم الشمعي + بحبك ديما + Read it again -->
+    <div class="ending-section">
+      <div class="ending-seal">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+      <div class="forever-love-text">بحبك ديما ❤️</div>
+      
+      <button class="read-again-btn" onclick="closeLetter()">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        <span>Read it again</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+
+    // عدّاد الوقت الحي من تاريخ 2/7/2023
+    const startDate = new Date('2023-07-02T00:00:00');
+
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= (1000 * 60 * 60 * 24);
+
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff %= (1000 * 60 * 60);
+
+      const mins = Math.floor(diff / (1000 * 60));
+      diff %= (1000 * 60);
+
+      const secs = Math.floor(diff / 1000);
+
+      document.getElementById('daysCount').innerText = days;
+      document.getElementById('hoursCount').innerText = hours;
+      document.getElementById('minsCount').innerText = mins;
+      document.getElementById('secsCount').innerText = secs;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // منطق رزمة الصور المتراكبة (Stacked Cards)
+    const stackCards = Array.from(document.querySelectorAll('#stackStage .stack-card'));
+    let currentCardIndex = 0;
+
+    function renderStack() {
+      const total = stackCards.length;
+      stackCards.forEach((card, idx) => {
+        const offset = (idx - currentCardIndex + total) % total;
+
+        if (offset === 0) {
+          card.style.zIndex = total + 5;
+          card.style.transform = 'translate(0px, 0px) rotate(0deg) scale(1)';
+          card.style.opacity = '1';
+        } else if (offset === 1) {
+          card.style.zIndex = total + 4;
+          card.style.transform = 'translate(12px, 5px) rotate(4deg) scale(0.97)';
+          card.style.opacity = '0.95';
+        } else if (offset === 2) {
+          card.style.zIndex = total + 3;
+          card.style.transform = 'translate(-12px, 8px) rotate(-4deg) scale(0.94)';
+          card.style.opacity = '0.9';
+        } else {
+          card.style.zIndex = total - offset;
+          card.style.transform = 'translate(0px, 12px) rotate(2deg) scale(0.91)';
+          card.style.opacity = offset > 3 ? '0' : '0.8';
+        }
+      });
+    }
+
+    function nextStackPhoto() {
+      currentCardIndex = (currentCardIndex + 1) % stackCards.length;
+      renderStack();
+    }
+
+    renderStack();
+
+    function createHearts() {
+      const heart = document.createElement('div');
+      heart.classList.add('bg-heart');
+      heart.innerText = '♥';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 14 + 12) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHearts, 700);
+
+    function openLetter() {
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+
+      music.play().then(() => {
+        musicBtn.innerText = '⏸';
+      }).catch(() => {
+        musicBtn.innerText = '▶';
+      });
+
+      setTimeout(() => {
+        document.getElementById('mainScreen').style.display = 'none';
+        document.getElementById('letterModal').classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 650);
+    }
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+        musicBtn.innerText = '⏸';
+      } else {
+        music.pause();
+        musicBtn.innerText = '▶';
+      }
+    }
+
+    function closeLetter() {
+      const env = document.getElementById('envelope');
+      document.getElementById('letterModal').classList.remove('active');
+      document.getElementById('mainScreen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => env.classList.remove('open'), 100);
+    }
+  </script>
+</body>
+</html>
